@@ -5,40 +5,8 @@
         <p class="text-sm text-gray-300">Log in to manage your cosmic journey with Starium Rental.</p>
     </div>
 
-    <div class="p-6 bg-gray-800 shadow-xl sm:rounded-lg" x-data="{
-    debugAccounts: {
-        'Owner': 'owner@starium.test',
-        'Admin': 'admin@starium.test',
-        'User': 'user@starium.test',
-        'Captain Cosmic - Cosmic Thread': 'renter1@starium.test',
-        'Princess Aurora - Fairy Dust': 'renter2@starium.test',
-        'The Anime King - Weeb Central': 'renter3@starium.test',
-    },
-    selectedAccount: '',
-    fillLogin() {
-        if (this.selectedAccount) {
-            // Set the email input value
-            document.getElementById('email').value = this.debugAccounts[this.selectedAccount];
-            // Set the password input value (The hardcoded password is 'password')
-            document.getElementById('password').value = 'password';
-        }
-    }
-}">
+    <div class="p-6 bg-gray-800 shadow-xl sm:rounded-lg">
         <x-auth-session-status class="mb-4" :status="session('status')" />
-
-        {{-- DEBUG DROPDOWN START --}}
-        <div class="mb-6 p-4 bg-gray-700 rounded-lg border border-red-500">
-            <label for="debug_user" class="block text-sm font-medium text-red-400 mb-2">🚨 DEBUG: Quick Fill
-                Accounts</label>
-            <select id="debug_user" x-model="selectedAccount" x-on:change="fillLogin()"
-                class="block w-full bg-gray-600 border-gray-500 text-white focus:border-red-500 focus:ring-red-500 rounded-md shadow-sm">
-                <option value="">-- Select an Account to Auto-Fill --</option>
-                <template x-for="(email, name) in debugAccounts" :key="name">
-                    <option :value="name" x-text="`${name} (${email})`"></option>
-                </template>
-            </select>
-        </div>
-        {{-- DEBUG DROPDOWN END --}}
 
         <form method="POST" action="{{ route('login') }}" class="mt-4 space-y-6">
             @csrf
